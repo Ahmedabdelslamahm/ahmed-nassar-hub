@@ -1,0 +1,449 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --header-height: 4.5rem;
+}
+
+html {
+  /* Slightly larger base size for comfortable reading on every screen. */
+  font-size: 17px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  background-color: #080d17;
+  color: #edf5ff;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background-color: #080d17;
+  background-image:
+    radial-gradient(70rem 34rem at 50% -10%, rgba(57, 189, 245, 0.07), transparent 70%),
+    radial-gradient(52rem 32rem at 100% 28%, rgba(117, 221, 255, 0.035), transparent 70%);
+  background-repeat: no-repeat;
+  color: #edf5ff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Gradient text used for accents and the hero surname. */
+.text-gradient {
+  background-image: linear-gradient(120deg, #75ddff 0%, #39bdf5 48%, #a7ebff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle, branded scrollbar. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1b2c44 #080d17;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080d17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b2c44;
+  border: 2px solid #080d17;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a4568;
+}
+
+::selection {
+  background-color: rgba(57, 189, 245, 0.28);
+  color: #edf5ff;
+}
+
+/* Arabic typography: IBM Plex Sans Arabic + natural spacing. */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-inter), system-ui, sans-serif;
+}
+
+html[dir="rtl"] .font-mono {
+  font-family: var(--font-arabic), var(--font-inter), ui-monospace, monospace;
+  /* Letter spacing breaks the connected Arabic script. */
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .tracking-tight,
+html[dir="rtl"] .tracking-wide,
+html[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] p {
+  line-height: 1.85;
+}
+
+/* Clear, consistent keyboard focus. */
+:focus-visible {
+  outline: 2px solid #39bdf5;
+  outline-offset: 3px;
+}
+
+/* Hero entrance runs on CSS so the largest text paints without waiting for hydration. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-enter {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-pop {
+  animation: hero-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-fade {
+  animation: hero-fade 0.5s ease-out both;
+}
+
+/* ------------------------------------------------------------------
+   Ambient + interaction motion
+   ------------------------------------------------------------------ */
+
+/* Slow aurora drift. Uses the individual `translate`/`scale` properties so
+   it composes with Tailwind's transform-based centering. */
+@keyframes aurora-drift {
+  0% {
+    translate: -4% 0;
+    scale: 1;
+    opacity: 0.55;
+  }
+  50% {
+    translate: 3% 4%;
+    scale: 1.08;
+    opacity: 0.8;
+  }
+  100% {
+    translate: 6% -3%;
+    scale: 0.96;
+    opacity: 0.6;
+  }
+}
+
+.aurora-blob {
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 11s linear infinite;
+}
+
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.text-gradient-animated {
+  background-size: 220% auto;
+  animation: gradient-pan 7s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+
+/* Sweeping highlight for primary actions. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.45) 45%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after {
+  transform: translateX(130%);
+}
+
+/* ------------------------------------------------------------------
+   High-impact motion layer
+   ------------------------------------------------------------------ */
+
+/* Hero name: one masked word at a time. Runs on CSS so the largest text
+   still paints immediately, without waiting for hydration. */
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(115%) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero-word {
+  display: inline-block;
+  animation: word-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slowly drifting hero grid. */
+@keyframes grid-pan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 48px;
+  }
+}
+
+.hero-grid {
+  animation: grid-pan 28s linear infinite;
+}
+
+/* Floating light motes. */
+@keyframes particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.4);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 14px), -480px, 0) scale(1.15);
+  }
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(199, 242, 255, 0.95),
+    rgba(57, 189, 245, 0.4) 55%,
+    transparent 72%
+  );
+  animation-name: particle-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Satellites orbiting the portrait. */
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit {
+  animation: orbit 9s linear infinite;
+}
+
+.orbit-slow {
+  animation: orbit 15s linear infinite reverse;
+}
+
+/* Rotating gradient border, revealed on card hover. */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+.ring-border {
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ring-angle),
+    transparent 0deg,
+    rgba(57, 189, 245, 0.95) 45deg,
+    rgba(199, 242, 255, 0.7) 80deg,
+    transparent 130deg,
+    transparent 235deg,
+    rgba(117, 221, 255, 0.55) 285deg,
+    transparent 340deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: ring-spin 7s linear infinite;
+}
+
+/* Second, slower ticker row. */
+.marquee-track-reverse {
+  animation: marquee 46s linear infinite reverse;
+}
+
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+html[dir="rtl"] .marquee-track-reverse {
+  animation-direction: normal;
+}
+
+/* Scroll-reveal elements start hidden; make sure content is still readable
+   when JavaScript is unavailable. */
+@media (scripting: none) {
+  main [style*="opacity"] {
+    opacity: 1 !important;
+  }
+
+  main [style*="transform"] {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
