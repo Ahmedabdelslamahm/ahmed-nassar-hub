@@ -1,0 +1,26 @@
+ahmed-nassar-hub/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── opengraph-image.tsx
+│   └── page.tsx
+├── components/
+│   ├── AboutSection.tsx
+│   ├── CertificatesSection.tsx
+│   ├── ContactSection.tsx
+│   ├── Footer.tsx
+│   ├── Header.tsx
+│   ├── HeroSection.tsx
+│   ├── ProjectsSection.tsx
+│   └── SocialIcons.tsx
+├── data/
+│   └── site.ts
+├── public/
+│   ├── profile/        <-- ضع صورتك الشخصية هنا باسم profile.jpg
+│   └── projects/       <-- ضع لقطات شاشة المشاريع هنا (اختياري، يوجد Fallback احترافي)
+├── next.config.ts
+├── package.json
+├── postcss.config.mjs
+├── tailwind.config.ts
+├── tsconfig.json
+└── README.md
